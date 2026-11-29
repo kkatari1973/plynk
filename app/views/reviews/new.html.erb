@@ -51,7 +51,8 @@
             type="search"
             id="book-search-query"
             placeholder="Search by book title or author..."
-            data-book-search-target="query">
+            data-book-search-target="query"
+            data-action="keydown.enter->book-search#search:prevent">
 
           <button
             type="button"
