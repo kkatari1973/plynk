@@ -1,13 +1,17 @@
 class CategoriesController < ApplicationController
   def index
     visible_user_ids = [ Current.user.id ] + Current.user.accepted_friends.ids
+    user_id_placeholders = Array.new(visible_user_ids.size, "?").join(", ")
 
     @categories = Category.active
                           .left_joins(items: :reviews)
                           .select(
-                            "categories.*, COUNT(DISTINCT CASE " \
-                            "WHEN reviews.user_id IN (#{visible_user_ids.join(',')}) " \
-                            "THEN reviews.id END) AS items_count"
+                            Arel.sql(
+                              "categories.*, COUNT(DISTINCT CASE " \
+                              "WHEN reviews.user_id IN (#{user_id_placeholders}) " \
+                              "THEN reviews.id END) AS items_count",
+                              *visible_user_ids
+                            )
                           )
                           .group("categories.id")
   end
