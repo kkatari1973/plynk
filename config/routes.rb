@@ -40,6 +40,8 @@ Rails.application.routes.draw do
   end
 
   get "book_search", to: "reviews#book_search"
+  get "restaurant_search", to: "reviews#restaurant_search"
+  
   resources :reviews, only: [ :index, :create, :show, :edit, :update, :destroy ]
 
   resource :profile, only: [ :show, :edit, :update ]

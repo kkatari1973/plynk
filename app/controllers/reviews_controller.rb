@@ -27,6 +27,17 @@ class ReviewsController < ApplicationController
     render json: results
   end
 
+  def restaurant_search
+    results = OpenStreetMap.search(
+      name: params[:name],
+      city: params[:city],
+      postal_code: params[:postal_code],
+      country: params[:country]
+    )
+
+    render json: results
+  end
+
   def create
     @review = Review.new(review_params.except(
       :category_id,
@@ -35,7 +46,10 @@ class ReviewsController < ApplicationController
       :item_description,
       :item_url,
       :item_external_id,
-      :item_external_source
+      :item_external_source,
+      :item_address,
+      :item_cuisine,
+      :item_phone
     ))
 
     @review.user = Current.user
@@ -59,7 +73,10 @@ class ReviewsController < ApplicationController
       description: review_params[:item_description],
       url: review_params[:item_url],
       external_id: review_params[:item_external_id],
-      external_source: review_params[:item_external_source]
+      external_source: review_params[:item_external_source],
+      address: review_params[:item_address],
+      cuisine: review_params[:item_cuisine],
+      phone: review_params[:item_phone]
     )
 
     @selected_category = category
@@ -125,8 +142,12 @@ class ReviewsController < ApplicationController
       :item_url,
       :item_external_id,
       :item_external_source,
+      :item_address,
+      :item_cuisine,
+      :item_phone,
       :rating,
       :body
     )
   end
+  
 end

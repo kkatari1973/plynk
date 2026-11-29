@@ -13,6 +13,7 @@ class Item < ApplicationRecord
     :address,
     :neighborhood,
     :cuisine,
+    :phone,
     :genre,
     :release_year,
     :isbn
