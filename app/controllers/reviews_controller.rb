@@ -21,12 +21,21 @@ class ReviewsController < ApplicationController
     @selected_category = Category.find_by(slug: params[:category])
   end
 
+  def book_search
+    query = params[:q].to_s.strip
+    results = OpenLibrary.search(query)
+    render json: results
+  end
+
   def create
     @review = Review.new(review_params.except(
       :category_id,
       :item_title,
       :item_creator,
-      :item_description
+      :item_description,
+      :item_url,
+      :item_external_id,
+      :item_external_source
     ))
 
     @review.user = Current.user
@@ -47,7 +56,10 @@ class ReviewsController < ApplicationController
 
     item.assign_attributes(
       creator: review_params[:item_creator],
-      description: review_params[:item_description]
+      description: review_params[:item_description],
+      url: review_params[:item_url],
+      external_id: review_params[:item_external_id],
+      external_source: review_params[:item_external_source]
     )
 
     @selected_category = category
@@ -71,8 +83,15 @@ class ReviewsController < ApplicationController
   end
 
   def update
-    if @review.update(review_params.except(:category_id, :item_title,
-                                           :item_creator, :item_description))
+    if @review.update(review_params.except(
+      :category_id,
+      :item_title,
+      :item_creator,
+      :item_description,
+      :item_url,
+      :item_external_id,
+      :item_external_source
+    ))
       redirect_to review_path(@review),
                   notice: "Review updated successfully."
     else
@@ -103,6 +122,9 @@ class ReviewsController < ApplicationController
       :item_title,
       :item_creator,
       :item_description,
+      :item_url,
+      :item_external_id,
+      :item_external_source,
       :rating,
       :body
     )

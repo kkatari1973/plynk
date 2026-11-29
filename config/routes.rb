@@ -39,6 +39,7 @@ Rails.application.routes.draw do
     resources :reviews, only: [ :new, :create, :show ]
   end
 
+  get "book_search", to: "reviews#book_search"
   resources :reviews, only: [ :index, :create, :show, :edit, :update, :destroy ]
 
   resource :profile, only: [ :show, :edit, :update ]

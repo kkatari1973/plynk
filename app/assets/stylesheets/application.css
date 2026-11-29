@@ -968,3 +968,46 @@ select:focus {
   border-radius: 7px;
   font-size: 14px;
 }
+
+/* Book search */
+
+.book-search-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.book-search-input input {
+  flex: 1;
+}
+
+.book-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.book-search-result {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.book-search-result:hover {
+  background: #f7f8fa;
+  border-color: #aaa;
+}
+
+.book-search-result:focus-visible {
+  outline: 2px solid #555;
+  outline-offset: 2px;
+}
