@@ -149,5 +149,4 @@ class ReviewsController < ApplicationController
       :body
     )
   end
-  
 end

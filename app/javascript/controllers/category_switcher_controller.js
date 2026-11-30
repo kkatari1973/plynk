@@ -1,11 +1,13 @@
-
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = [
     "select",
     "bookSection",
-    "restaurantSection"
+    "restaurantSection",
+    "itemTitleLabel",
+    "creatorField",
+    "descriptionField"
   ]
 
   static values = {
@@ -24,10 +26,16 @@ export default class extends Controller {
   update() {
     const selectedId = Number(this.selectTarget.value)
 
-    this.bookSectionTarget.hidden =
-      selectedId !== this.booksCategoryIdValue
+    const isBooks = selectedId === this.booksCategoryIdValue
+    const isRestaurants = selectedId === this.restaurantsCategoryIdValue
 
-    this.restaurantSectionTarget.hidden =
-      selectedId !== this.restaurantsCategoryIdValue
+    this.bookSectionTarget.hidden = !isBooks
+    this.restaurantSectionTarget.hidden = !isRestaurants
+
+    this.creatorFieldTarget.hidden = isRestaurants
+    this.descriptionFieldTarget.hidden = isRestaurants
+
+    this.itemTitleLabelTarget.textContent =
+      isRestaurants ? "Restaurant name" : "Name"
   }
 }

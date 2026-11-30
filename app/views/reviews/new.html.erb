@@ -1,4 +1,3 @@
-
 <div class="breadcrumb">
   <%= link_to "Home", root_path %>
   <span> / </span>
@@ -80,18 +79,25 @@
 
     </div>
 
+    <!-- Shared item name: also used for restaurant search -->
+    <div class="form-group">
+      <%= form.label :item_title, "Name",
+          data: {
+            category_switcher_target: "itemTitleLabel"
+          } %>
+
+      <%= form.text_field :item_title,
+          placeholder: "e.g. The Alchemist, an album, a restaurant...",
+          required: true,
+          value: params.dig(:recommendation, :item_title),
+          data: {
+            book_search_target: "title",
+            restaurant_search_target: "name"
+          } %>
+    </div>
+
     <!-- Restaurant search -->
     <div data-category-switcher-target="restaurantSection" hidden>
-
-      <div class="form-group">
-        <label for="restaurant-search-name">Restaurant name</label>
-        <input
-          type="search"
-          id="restaurant-search-name"
-          placeholder="e.g. Oleana"
-          data-restaurant-search-target="name"
-          data-action="keydown.enter->restaurant-search#search:prevent">
-      </div>
 
       <div class="form-group">
         <label for="restaurant-search-city">City</label>
@@ -136,21 +142,12 @@
 
     </div>
 
-    <!-- Shared recommendation fields -->
-    <div class="form-group">
-      <%= form.label :item_title, "Name" %>
-      <%= form.text_field :item_title,
-          placeholder: "e.g. The Alchemist, a restaurant, an album...",
-          required: true,
-          value: params.dig(:recommendation, :item_title),
-          data: {
-            book_search_target: "title",
-            restaurant_search_target: "title"
-          } %>
-    </div>
+    <!-- Creator / author / artist -->
+    <div class="form-group"
+         data-category-switcher-target="creatorField">
 
-    <div class="form-group">
       <%= form.label :item_creator, "Creator / Author / Artist (optional)" %>
+
       <%= form.text_field :item_creator,
           placeholder: "e.g. Paulo Coelho",
           value: params.dig(:recommendation, :item_creator),
@@ -184,8 +181,12 @@
     <%= form.hidden_field :item_phone,
         data: { restaurant_search_target: "phone" } %>
 
-    <div class="form-group">
+    <!-- Description -->
+    <div class="form-group"
+         data-category-switcher-target="descriptionField">
+
       <%= form.label :item_description, "Short description (optional)" %>
+
       <%= form.text_area :item_description,
           rows: 2,
           placeholder: "A little more about this item...",
@@ -198,6 +199,7 @@
 
     <div class="form-group">
       <%= form.label :rating, "Your rating" %>
+
       <%= form.select :rating,
           options_for_select(
             [
@@ -215,6 +217,7 @@
 
     <div class="form-group">
       <%= form.label :body, "Why do you recommend it?" %>
+
       <%= form.text_area :body,
           rows: 5,
           placeholder: "Tell your friends what you liked about it...",

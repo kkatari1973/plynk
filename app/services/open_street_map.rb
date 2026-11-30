@@ -12,7 +12,7 @@ class OpenStreetMap
   USER_AGENT = "Recs/1.0 (https://plynk.com)"
 
   def self.search(name:, city:, postal_code:, country:)
-    values = [name, city, postal_code, country].map { |v| v.to_s.strip }
+    values = [ name, city, postal_code, country ].map { |v| v.to_s.strip }
 
     return [] if values.any?(&:blank?)
 
@@ -37,7 +37,7 @@ class OpenStreetMap
   end
 
   def self.find_location(city:, postal_code:, country:)
-    cache_key = "osm:location:#{Digest::SHA256.hexdigest([city, postal_code, country].join('|').downcase)}"
+    cache_key = "osm:location:#{Digest::SHA256.hexdigest([ city, postal_code, country ].join('|').downcase)}"
 
     Rails.cache.fetch(cache_key, expires_in: 30.days) do
       throttle_nominatim!

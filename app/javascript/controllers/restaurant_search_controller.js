@@ -1,4 +1,3 @@
-
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
@@ -8,7 +7,6 @@ export default class extends Controller {
     "postalCode",
     "country",
     "results",
-    "title",
     "url",
     "externalId",
     "externalSource",
@@ -76,7 +74,7 @@ export default class extends Controller {
   }
 
   select(restaurant) {
-    this.titleTarget.value = restaurant.title
+    this.nameTarget.value = restaurant.title
     this.urlTarget.value = restaurant.website || restaurant.url || ""
     this.externalIdTarget.value = restaurant.external_id
     this.externalSourceTarget.value = "open_street_map"
