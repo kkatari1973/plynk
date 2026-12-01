@@ -6,15 +6,14 @@ require "digest"
 
 class OpenStreetMap
   NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
-  # OVERPASS_URL = "https://overpass-api.de/api/interpreter"
   OVERPASS_URL = "https://ovp.dresel.systems/api-na/interpreter"
 
   USER_AGENT = "Recs/1.0 (https://plynk.com)"
 
   def self.search(name:, city:, postal_code:, country:)
-    values = [ name, city, postal_code, country ].map { |v| v.to_s.strip }
+    values = [name, city, postal_code, country].map { |v| v.to_s.strip }
 
-    return [] if values.any?(&:blank?)
+    return [] if name.blank? || city.blank? || country.blank?
 
     name, city, postal_code, country = values
 
@@ -37,18 +36,19 @@ class OpenStreetMap
   end
 
   def self.find_location(city:, postal_code:, country:)
-    cache_key = "osm:location:#{Digest::SHA256.hexdigest([ city, postal_code, country ].join('|').downcase)}"
+    cache_key = "osm:location:#{Digest::SHA256.hexdigest([city, postal_code, country].join('|').downcase)}"
 
     Rails.cache.fetch(cache_key, expires_in: 30.days) do
       throttle_nominatim!
 
       uri = URI(NOMINATIM_URL)
+
       uri.query = URI.encode_www_form(
-        city: city,
-        postalcode: postal_code,
-        country: country,
-        format: "jsonv2",
-        limit: 1
+        location_search_params(
+          city: city,
+          postal_code: postal_code,
+          country: country
+        )
       )
 
       request = Net::HTTP::Get.new(uri)
@@ -70,6 +70,16 @@ class OpenStreetMap
       # Nominatim returns: south, north, west, east
       result["boundingbox"].map(&:to_f)
     end
+  end
+
+  def self.location_search_params(city:, postal_code:, country:)
+    {
+      city: city,
+      postalcode: postal_code,
+      country: country,
+      format: "jsonv2",
+      limit: 1
+    }.compact_blank
   end
 
   def self.search_restaurants(name, bounding_box, city, postal_code, country)
@@ -165,6 +175,7 @@ class OpenStreetMap
   end
 
   private_class_method :find_location,
+                       :location_search_params,
                        :search_restaurants,
                        :throttle_nominatim!,
                        :perform_request

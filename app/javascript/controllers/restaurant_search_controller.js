@@ -21,9 +21,9 @@ export default class extends Controller {
     const postalCode = this.postalCodeTarget.value.trim()
     const country = this.countryTarget.value.trim()
 
-    if (!name || !city || !postalCode || !country) {
+    if (!name || !city || !country) {
       this.resultsTarget.textContent =
-        "Please enter a restaurant name, city, postal code, and country."
+        "Please enter a restaurant name, city, and country."
       return
     }
 

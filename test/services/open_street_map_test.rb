@@ -69,6 +69,30 @@ class OpenStreetMapTest < ActiveSupport::TestCase
     assert_equal "way/98765", results.first[:external_id]
   end
 
+  test "uses city and country when postal code is blank" do
+    json = {
+      "elements" => [
+        {
+          "type" => "node",
+          "id" => 123456,
+          "tags" => {
+            "name" => "Oleana"
+          }
+        }
+      ]
+    }.to_json
+
+    results = OpenStreetMap.parse_results(
+      json,
+      city: "Cambridge",
+      postal_code: "",
+      country: "United States"
+    )
+
+    assert_equal 1, results.length
+    assert_equal "Cambridge, United States", results.first[:address]
+  end
+
   test "ignores restaurants without a name" do
     json = {
       "elements" => [
@@ -103,7 +127,7 @@ class OpenStreetMapTest < ActiveSupport::TestCase
     assert_equal [], results
   end
 
-  test "returns empty array when search fields are blank" do
+  test "returns empty array when required search fields are blank" do
     results = OpenStreetMap.search(
       name: "",
       city: "Boston",
@@ -112,5 +136,39 @@ class OpenStreetMapTest < ActiveSupport::TestCase
     )
 
     assert_equal [], results
+
+    results = OpenStreetMap.search(
+      name: "Oleana",
+      city: "",
+      postal_code: "",
+      country: "United States"
+    )
+
+    assert_equal [], results
+
+    results = OpenStreetMap.search(
+      name: "Oleana",
+      city: "Cambridge",
+      postal_code: "",
+      country: ""
+    )
+
+    assert_equal [], results
   end
+
+  test "omits blank postal code from Nominatim parameters" do
+    params = OpenStreetMap.send(
+      :location_search_params,
+      city: "Cambridge",
+      postal_code: "",
+      country: "United States"
+    )
+
+    assert_equal "Cambridge", params[:city]
+    assert_equal "United States", params[:country]
+    assert_not params.key?(:postalcode)
+    assert_equal "jsonv2", params[:format]
+    assert_equal 1, params[:limit]
+  end
+  
 end
