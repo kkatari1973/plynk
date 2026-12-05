@@ -170,5 +170,4 @@ class OpenStreetMapTest < ActiveSupport::TestCase
     assert_equal "jsonv2", params[:format]
     assert_equal 1, params[:limit]
   end
-  
 end
