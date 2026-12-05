@@ -18,19 +18,19 @@
     <%= link_to review.item.title, item_path(review.item) %>
   </h3>
 
-  <% if review.item.url.present? %>
+  <% if safe_external_item_url(review.item).present? %>
     <% case review.item.category.slug %>
     <% when "books" %>
       <div class="review-meta">
         <%= link_to "View on Open Library",
-            review.item.url,
+            safe_external_item_url(review.item),
             target: "_blank",
             rel: "noopener noreferrer" %>
       </div>
     <% when "restaurants" %>
       <div class="review-meta">
         <%= link_to "View on OpenStreetMap",
-            review.item.url,
+            safe_external_item_url(review.item),
             target: "_blank",
             rel: "noopener noreferrer" %>
       </div>

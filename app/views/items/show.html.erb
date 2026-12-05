@@ -15,18 +15,18 @@
 
       <h1><%= @item.title %></h1>
 
-      <% if @item.url.present? %>
+      <% if safe_external_item_url(@item).present? %>
         <% if @item.category.slug == "restaurants" %>
           <div class="item-external-link">
             <%= link_to "View on OpenStreetMap",
-                @item.url,
+                safe_external_item_url(@item),
                 target: "_blank",
                 rel: "noopener noreferrer" %>
           </div>
         <% elsif @item.category.slug == "books" %>
           <div class="item-external-link">
             <%= link_to "View on Open Library",
-                @item.url,
+                safe_external_item_url(@item),
                 target: "_blank",
                 rel: "noopener noreferrer" %>
           </div>
