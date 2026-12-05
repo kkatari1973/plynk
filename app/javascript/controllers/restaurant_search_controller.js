@@ -75,7 +75,7 @@ export default class extends Controller {
 
   select(restaurant) {
     this.nameTarget.value = restaurant.title
-    this.urlTarget.value = restaurant.website || restaurant.url || ""
+    this.urlTarget.value = restaurant.url || ""
     this.externalIdTarget.value = restaurant.external_id
     this.externalSourceTarget.value = "open_street_map"
 

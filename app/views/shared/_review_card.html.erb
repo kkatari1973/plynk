@@ -1,0 +1,71 @@
+
+<article class="review-card">
+
+  <% show_recommendation_meta = local_assigns.fetch(:show_recommendation_meta, true) %>
+  <% show_rating_summary = local_assigns.fetch(:show_rating_summary, false) %>
+  <% show_review_date = local_assigns.fetch(:show_review_date, false) %>
+  <% show_edit_link = local_assigns.fetch(:show_edit_link, false) %>
+
+  <% if show_recommendation_meta %>
+    <div class="review-meta">
+      <strong><%= review.user.name %></strong>
+      recommended
+      <%= review.item.category.name.downcase.singularize %>
+    </div>
+  <% end %>
+
+  <h3>
+    <%= link_to review.item.title, item_path(review.item) %>
+  </h3>
+
+  <% if review.item.url.present? %>
+    <% case review.item.category.slug %>
+    <% when "books" %>
+      <div class="review-meta">
+        <%= link_to "View on Open Library",
+            review.item.url,
+            target: "_blank",
+            rel: "noopener noreferrer" %>
+      </div>
+    <% when "restaurants" %>
+      <div class="review-meta">
+        <%= link_to "View on OpenStreetMap",
+            review.item.url,
+            target: "_blank",
+            rel: "noopener noreferrer" %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if show_rating_summary %>
+    <%= render "shared/item_rating_summary",
+        summary: rating_summary %>
+  <% end %>
+
+  <% if review.item.creator.present? %>
+    <div class="review-meta">
+      <%= review.item.creator %>
+    </div>
+  <% end %>
+
+  <div class="review-rating">
+    <%= "★" * review.rating %><%= "☆" * (5 - review.rating) %>
+  </div>
+
+  <div class="review-body">
+    <%= review.body %>
+  </div>
+
+  <% if show_review_date %>
+    <div class="review-date">
+      <%= review.created_at.strftime("%B %-d, %Y") %>
+    </div>
+  <% end %>
+
+  <% if show_edit_link && review.user_id == Current.user.id %>
+    <div class="review-actions">
+      <%= link_to "Edit your review", edit_review_path(review) %>
+    </div>
+  <% end %>
+
+</article>

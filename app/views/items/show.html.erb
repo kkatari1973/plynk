@@ -15,6 +15,24 @@
 
       <h1><%= @item.title %></h1>
 
+      <% if @item.url.present? %>
+        <% if @item.category.slug == "restaurants" %>
+          <div class="item-external-link">
+            <%= link_to "View on OpenStreetMap",
+                @item.url,
+                target: "_blank",
+                rel: "noopener noreferrer" %>
+          </div>
+        <% elsif @item.category.slug == "books" %>
+          <div class="item-external-link">
+            <%= link_to "View on Open Library",
+                @item.url,
+                target: "_blank",
+                rel: "noopener noreferrer" %>
+          </div>
+        <% end %>
+      <% end %>
+
       <% if @rating_summary[:count] > 0 %>
         <div class="item-rating">
           <span class="stars">
@@ -82,41 +100,21 @@
 
     </section>
 
-    <section class="item-reviews">
+ 
+<section class="item-reviews">
 
-      <div class="category-feed-heading">
-        <h2>Reviews from your friends</h2>
-        <span><%= pluralize(@reviews.size, "review") %></span>
-      </div>
+  <div class="category-feed-heading">
+    <h2>Reviews from your friends</h2>
+    <span><%= pluralize(@reviews.size, "review") %></span>
+  </div>
 
-      <% @reviews.each do |review| %>
-        <article class="review-card">
+  <% @reviews.each do |review| %>
+    <%= render "shared/review_card",
+        review: review,
+        show_recommendation_meta: true,
+        show_rating_summary: false,
+        show_review_date: true,
+        show_edit_link: true %>
+  <% end %>
 
-          <div class="review-meta">
-            <strong><%= review.user.name %></strong>
-            recommended this
-          </div>
-
-          <div class="review-rating">
-            <%= "★" * review.rating %><%= "☆" * (5 - review.rating) %>
-          </div>
-
-          <div class="review-body">
-            <%= review.body %>
-          </div>
-
-          <div class="review-date">
-            <%= review.created_at.strftime("%B %-d, %Y") %>
-          </div>
-
-          <% if review.user_id == Current.user.id %>
-            <div class="review-actions">
-              <%= link_to "Edit your review",
-                  edit_review_path(review) %>
-            </div>
-          <% end %>
-
-        </article>
-      <% end %>
-
-    </section>
+</section>
