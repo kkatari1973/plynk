@@ -1,3 +1,4 @@
+
 <div class="breadcrumb">
   <%= link_to "Home", root_path %>
   <span> / </span>
@@ -12,8 +13,9 @@
 </div>
 
 <div class="recommendation-form-card"
-     data-controller="category-switcher book-search restaurant-search"
+     data-controller="category-switcher book-search movie-search restaurant-search"
      data-category-switcher-books-category-id-value="<%= @categories.find_by(slug: 'books')&.id || 0 %>"
+     data-category-switcher-movies-category-id-value="<%= @categories.find_by(slug: 'movies')&.id || 0 %>"
      data-category-switcher-restaurants-category-id-value="<%= @categories.find_by(slug: 'restaurants')&.id || 0 %>">
 
   <% if @review.errors.any? %>
@@ -79,7 +81,37 @@
 
     </div>
 
-    <!-- Shared item name: also used for restaurant search -->
+    <!-- Movie search -->
+    <div data-category-switcher-target="movieSection" hidden>
+
+      <div class="form-group">
+        <label for="movie-search-query">Find a movie (optional)</label>
+
+        <div class="book-search-input">
+          <input
+            type="search"
+            id="movie-search-query"
+            placeholder="Search by movie title..."
+            data-movie-search-target="query"
+            data-action="keydown.enter->movie-search#search:prevent">
+
+          <button
+            type="button"
+            class="button"
+            data-action="click->movie-search#search">
+            Search
+          </button>
+        </div>
+
+        <div
+          class="book-search-results"
+          data-movie-search-target="results">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Shared item name -->
     <div class="form-group">
       <%= form.label :item_title, "Name",
           data: {
@@ -92,6 +124,7 @@
           value: params.dig(:recommendation, :item_title),
           data: {
             book_search_target: "title",
+            movie_search_target: "title",
             restaurant_search_target: "name"
           } %>
     </div>
@@ -142,33 +175,40 @@
 
     </div>
 
-    <!-- Creator / author / artist -->
+    <!-- Creator / author / artist / director -->
     <div class="form-group"
          data-category-switcher-target="creatorField">
 
-      <%= form.label :item_creator, "Creator / Author / Artist (optional)" %>
+      <%= form.label :item_creator, "Creator / Author / Artist / Director (optional)" %>
 
       <%= form.text_field :item_creator,
           placeholder: "e.g. Paulo Coelho",
           value: params.dig(:recommendation, :item_creator),
-          data: { book_search_target: "creator" } %>
+          data: {
+            book_search_target: "creator",
+            movie_search_target: "creator"
+          } %>
     </div>
 
+    <!-- External references -->
     <%= form.hidden_field :item_url,
         data: {
           book_search_target: "url",
+          movie_search_target: "url",
           restaurant_search_target: "url"
         } %>
 
     <%= form.hidden_field :item_external_id,
         data: {
           book_search_target: "externalId",
+          movie_search_target: "externalId",
           restaurant_search_target: "externalId"
         } %>
 
     <%= form.hidden_field :item_external_source,
         data: {
           book_search_target: "externalSource",
+          movie_search_target: "externalSource",
           restaurant_search_target: "externalSource"
         } %>
 

@@ -27,6 +27,22 @@ class ReviewsController < ApplicationController
     render json: results
   end
 
+  def movie_search
+    query = params[:q].to_s.strip
+    results = Tmdb.search(query)
+    render json: results
+  end
+
+  def movie_details
+    result = Tmdb.details(params[:id])
+
+    if result
+      render json: result
+    else
+      head :not_found
+    end
+  end
+
   def restaurant_search
     results = OpenStreetMap.search(
       name: params[:name],
