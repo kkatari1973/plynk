@@ -102,4 +102,3 @@ class TmdbTest < ActiveSupport::TestCase
     assert_nil Tmdb.details("")
   end
 end
-
