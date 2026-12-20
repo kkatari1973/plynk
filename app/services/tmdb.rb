@@ -84,9 +84,9 @@ class Tmdb
   end
 
   def self.request(path, params = {})
-    token = ENV["Tmdb_READ_ACCESS_TOKEN"]
+    token = ENV["TMDB_READ_ACCESS_TOKEN"]
 
-    raise "Tmdb_READ_ACCESS_TOKEN is not configured" if token.blank?
+    raise "TMDB_READ_ACCESS_TOKEN is not configured" if token.blank?
 
     uri = URI("#{BASE_URL}#{path}")
     uri.query = URI.encode_www_form(params) if params.any?

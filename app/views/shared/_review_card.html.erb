@@ -34,6 +34,13 @@
             target: "_blank",
             rel: "noopener noreferrer" %>
       </div>
+    <% when "movies" %>
+      <div class="review-meta">
+        <%= link_to "View on TMDB",
+            safe_external_item_url(review.item),
+            target: "_blank",
+            rel: "noopener noreferrer" %>
+      </div>
     <% end %>
   <% end %>
 

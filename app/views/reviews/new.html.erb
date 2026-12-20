@@ -212,6 +212,9 @@
           restaurant_search_target: "externalSource"
         } %>
 
+    <%= form.hidden_field :item_release_year,
+        data: { movie_search_target: "releaseYear" } %>
+
     <%= form.hidden_field :item_address,
         data: { restaurant_search_target: "address" } %>
 

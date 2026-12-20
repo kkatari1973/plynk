@@ -1,4 +1,3 @@
-
 class ReviewsController < ApplicationController
   before_action :set_review, only: [ :show, :edit, :update, :destroy ]
   before_action :require_review_owner, only: [ :edit, :update, :destroy ]
@@ -63,6 +62,7 @@ class ReviewsController < ApplicationController
       :item_url,
       :item_external_id,
       :item_external_source,
+      :item_release_year,
       :item_address,
       :item_cuisine,
       :item_phone
@@ -90,6 +90,7 @@ class ReviewsController < ApplicationController
       url: review_params[:item_url],
       external_id: review_params[:item_external_id],
       external_source: review_params[:item_external_source],
+      release_year: review_params[:item_release_year],
       address: review_params[:item_address],
       cuisine: review_params[:item_cuisine],
       phone: review_params[:item_phone]
@@ -123,7 +124,8 @@ class ReviewsController < ApplicationController
       :item_description,
       :item_url,
       :item_external_id,
-      :item_external_source
+      :item_external_source,
+      :item_release_year
     ))
       redirect_to review_path(@review),
                   notice: "Review updated successfully."
@@ -158,6 +160,7 @@ class ReviewsController < ApplicationController
       :item_url,
       :item_external_id,
       :item_external_source,
+      :item_release_year,
       :item_address,
       :item_cuisine,
       :item_phone,

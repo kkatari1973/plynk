@@ -9,7 +9,8 @@ export default class extends Controller {
     "creator",
     "url",
     "externalId",
-    "externalSource"
+    "externalSource",
+    "releaseYear"
   ]
 
   async search() {
@@ -79,6 +80,7 @@ export default class extends Controller {
       this.urlTarget.value = details.url
       this.externalIdTarget.value = details.external_id
       this.externalSourceTarget.value = "tmdb"
+      this.releaseYearTarget.value = details.year || ""
 
       this.resultsTarget.textContent = `Selected: ${details.title}`
     } catch (error) {

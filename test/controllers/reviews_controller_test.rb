@@ -87,4 +87,86 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest
       end
     end
   end
+    test "creates a movie recommendation with TMDB details" do
+    category = categories(:two)
+
+    assert_difference("Review.count", 1) do
+      assert_difference("Item.count", 1) do
+        post reviews_url, params: {
+          recommendation: {
+            category_id: category.id,
+            item_title: "Inception",
+            item_creator: "Christopher Nolan",
+            item_url: "https://www.themoviedb.org/movie/27205",
+            item_external_id: "27205",
+            item_external_source: "tmdb",
+            item_release_year: "2010",
+            rating: 5,
+            body: "An excellent film."
+          }
+        }
+      end
+    end
+
+    item = Item.find_by!(title: "Inception")
+
+    assert_equal "Christopher Nolan", item.creator
+    assert_equal "2010", item.release_year
+    assert_equal "https://www.themoviedb.org/movie/27205", item.url
+    assert_equal "27205", item.external_id
+    assert_equal "tmdb", item.external_source
+  end
+
+  test "reuses an existing item when another person recommends the same movie" do
+    category = categories(:two)
+
+    recommendation = {
+      category_id: category.id,
+      item_title: "Inception",
+      item_creator: "Christopher Nolan",
+      item_url: "https://www.themoviedb.org/movie/27205",
+      item_external_id: "27205",
+      item_external_source: "tmdb",
+      item_release_year: "2010",
+      rating: 5,
+      body: "An excellent film."
+    }
+
+    post reviews_url, params: { recommendation: recommendation }
+
+    assert_response :redirect
+
+    assert_no_difference("Item.count") do
+      assert_difference("Review.count", 1) do
+        post reviews_url, params: {
+          recommendation: recommendation.merge(
+            body: "I enjoyed this film too."
+          )
+        }
+      end
+    end
+  end
+
+  test "rejects a movie URL from an unapproved provider" do
+    category = categories(:two)
+
+    assert_no_difference("Item.count") do
+      assert_no_difference("Review.count") do
+        post reviews_url, params: {
+          recommendation: {
+            category_id: category.id,
+            item_title: "Inception",
+            item_url: "https://example.com/movie/27205",
+            item_external_id: "27205",
+            item_external_source: "tmdb",
+            item_release_year: "2010",
+            rating: 5,
+            body: "An excellent film."
+          }
+        }
+      end
+    end
+
+    assert_response :unprocessable_entity
+  end
 end

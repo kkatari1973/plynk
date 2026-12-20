@@ -3,6 +3,7 @@ require "uri"
 class Item < ApplicationRecord
   EXTERNAL_ITEM_HOSTS = {
     "books" => [ "openlibrary.org", "www.openlibrary.org" ],
+    "movies" => [ "themoviedb.org", "www.themoviedb.org" ],
     "restaurants" => [ "openstreetmap.org", "www.openstreetmap.org" ]
   }.freeze
 

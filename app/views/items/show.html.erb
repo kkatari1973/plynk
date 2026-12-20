@@ -30,6 +30,13 @@
                 target: "_blank",
                 rel: "noopener noreferrer" %>
           </div>
+        <% elsif @item.category.slug == "movies" %>
+          <div class="item-external-link">
+            <%= link_to "View on TMDB",
+                safe_external_item_url(@item),
+                target: "_blank",
+                rel: "noopener noreferrer" %>
+          </div>
         <% end %>
       <% end %>
 

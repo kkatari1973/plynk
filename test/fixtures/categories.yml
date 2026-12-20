@@ -7,7 +7,7 @@ one:
   active: true
 
 two:
-  name: Films
-  slug: films-fixture
-  description: Films for fixture data
+  name: Movies
+  slug: movies
+  description: Movies for fixture data
   active: true
